@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.3. Принятие решений в условиях неопределённости - ИТ-Лидер</title>
+<style>
+  :root{
+    --n0:#ffffff; --n10:#f4f5f7; --n20:#ebecf0; --n30:#dfe1e6; --n40:#c1c7d0;
+    --n500:#6b778c; --n600:#505f79; --n800:#172b4d; --n900:#091e42;
+    --b400:#0052cc; --b500:#0747a6; --b50:#deebff; --b75:#b3d4ff;
+    --g50:#e3fcef; --g200:#79f2c0; --g300:#57d9a3; --g500:#00875a;
+    --y50:#fffae6; --y200:#ffe380; --y400:#ffab00; --y600:#ff8b00;
+    --r50:#ffebe6; --r200:#ffbdad; --r400:#de350b; --p50:#eae6ff; --p200:#c0b6f2; --p400:#6554c0;
+    --radius:4px;
+  }
+  *{box-sizing:border-box}
+  html{background:var(--n10)}
+  body{margin:0;background:var(--n10);color:var(--n800);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,"Helvetica Neue",sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--b400);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header.topbar{position:sticky;top:0;z-index:30;background:var(--n0);border-bottom:1px solid var(--n30);height:56px}
+  .topbar-inner{height:56px;display:flex;align-items:center;gap:16px;padding:0 20px;max-width:1600px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--n800);text-decoration:none;white-space:nowrap}
+  .brand:hover{text-decoration:none}
+  .brand-mark{width:28px;height:28px;border-radius:4px;background:var(--b400);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;letter-spacing:-.02em}
+  .brand span{font-weight:400;color:var(--n500)}
+  .top-search{flex:0 1 360px;min-width:120px;margin-left:10px;background:var(--n10);border:1px solid var(--n30);border-radius:var(--radius);padding:6px 12px;color:var(--n500);font-size:13px;display:flex;align-items:center;gap:8px}
+  .top-search:before{content:"⌕";font-size:16px;line-height:1;color:var(--n500)}
+  .top-user{margin-left:auto;display:flex;align-items:center;gap:9px;font-size:13px;color:var(--n600);white-space:nowrap}
+  .avatar{width:28px;height:28px;border-radius:50%;background:var(--p400);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+  .layout{display:flex;align-items:flex-start;min-height:calc(100vh - 56px)}
+  .sidebar{width:280px;flex:0 0 280px;background:var(--n0);border-right:1px solid var(--n30);padding:18px 10px 40px;position:sticky;top:56px;max-height:calc(100vh - 56px);overflow:auto}
+  .sidebar-title{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--n500);padding:0 10px 8px}
+  .sidebar-group{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--n500);padding:16px 10px 6px}
+  .sidebar-nav a{display:block;padding:7px 10px;border-radius:var(--radius);color:var(--n600);font-size:13.5px;line-height:1.35;text-decoration:none;margin:1px 0}
+  .sidebar-nav a:hover{background:var(--n10);color:var(--n800);text-decoration:none}
+  .sidebar-nav a.active{background:var(--b50);color:var(--b500);font-weight:600}
+  .page-frame{flex:1;min-width:0;padding:18px 24px 56px}
+  .page{max-width:1120px;margin:0 auto;background:var(--n0);border:1px solid var(--n30);border-radius:6px;padding:26px 40px 40px;box-shadow:0 1px 2px rgba(9,30,66,.08)}
+  .crumbs{font-size:13px;color:var(--n500);margin-bottom:14px}
+  .crumbs a{color:var(--b400);text-decoration:none}
+  .eyebrow{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--b500);background:var(--b50);padding:3px 8px;border-radius:3px;margin-bottom:10px}
+  h1{font-size:30px;line-height:1.2;font-weight:600;letter-spacing:-.01em;color:var(--n800);margin:0 0 10px}
+  .lead{font-size:16px;line-height:1.55;color:var(--n600);max-width:80ch;margin:0 0 22px}
+  h2{font-size:22px;line-height:1.3;font-weight:600;color:var(--n800);margin:34px 0 12px;padding-top:18px;border-top:1px solid var(--n30);letter-spacing:-.01em}
+  h3{font-size:17px;font-weight:600;color:var(--n800);margin:26px 0 8px}
+  h4{font-size:15px;font-weight:600;color:var(--n800);margin:18px 0 6px}
+  p{margin:0 0 12px;max-width:82ch}
+  ul.clean,ol.steps{margin:6px 0 12px;padding-left:22px}
+  ul.clean li,ol.steps li{margin:5px 0}
+  .intro{background:var(--n10);border:1px solid var(--n30);border-radius:6px;padding:16px 20px;margin:0 0 24px}
+  .intro h2{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--n500);border:0;padding:0;margin:0 0 8px}
+  .intro ol{margin:0;padding-left:20px}
+  .intro li{margin:4px 0}
+  .theory,.questions-card,.case,.do,.example,.errors,.proof,.task,.note,.glossary,.sources li{background:var(--n0);border:1px solid var(--n30);border-radius:6px;padding:15px 18px;margin:14px 0}
+  .theory{background:#f7faff;border-color:var(--b75);border-left:4px solid var(--b400)}
+  .questions-card{background:var(--y50);border-color:var(--y200);border-left:4px solid var(--y400);margin:14px 0}
+  .case{background:#fffaf2;border-color:#ffd591;border-left:4px solid var(--y600)}
+  .do{background:var(--g50);border-color:#abf5d1;border-left:4px solid var(--g500)}
+  .example{background:var(--n10);border-color:var(--n30);border-left:4px solid var(--n500)}
+  .errors{background:var(--r50);border-color:var(--r200);border-left:4px solid var(--r400)}
+  .proof{background:#fafbfc;border-color:var(--n30);border-left:4px solid var(--n40);font-size:13.5px;color:var(--n600)}
+  .proof b{color:var(--n800)}
+  .task{background:var(--p50);border-color:var(--p200);border-left:4px solid var(--p400);color:var(--n800);padding:20px 24px;margin:18px 0}
+  .task h3{margin:0 0 8px;color:var(--n800)}
+  .task a{color:var(--b400)}
+  .tag{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px;color:var(--n500)}
+  .theory .tag{color:var(--b500)}
+  .questions-card .tag{color:var(--y600)}
+  .case .tag{color:var(--y600)}
+  .do .tag{color:var(--g500)}
+  .example .tag{color:var(--n600)}
+  .errors .tag{color:var(--r400)}
+  .theory h4{font-size:16px;margin:20px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--n30);color:var(--n800)}
+  .theory h4:first-of-type{margin-top:0}
+  .theory p:last-child,.theory ul:last-child{margin-bottom:0}
+  .qlist{margin:6px 0 0;padding-left:20px}
+  .qlist li{margin:4px 0}
+  .io{display:block;margin:4px 0 0}
+  .io:first-of-type{margin-top:0}
+  .io b{color:var(--b500)}
+  .questions-card .qlist{margin-top:4px}
+  .case p:last-child,.do p:last-child,.example p:last-child,.proof p:last-child,.errors p:last-child,.task p:last-child{margin-bottom:0}
+  .script{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.55;background:#172b4d;color:#deebff;border-radius:4px;padding:14px 16px;margin:10px 0;white-space:pre-wrap}
+  .script .who{color:#79f2c0;font-weight:700}
+  .checklist{list-style:none;padding:0;margin:10px 0 16px}
+  .checklist li{padding:7px 0 7px 28px;position:relative;border-bottom:1px solid var(--n20);max-width:88ch}
+  .checklist li:before{content:"☐";position:absolute;left:2px;top:5px;font-size:17px;color:var(--b400)}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  figure{margin:16px 0;background:var(--n0);border:1px solid var(--n30);border-radius:6px;padding:16px 18px}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font-size:12.5px;color:var(--n500);margin-top:8px}
+  .svg-label{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .glossary{background:var(--n0);padding:6px 20px}
+  .glossary dt{font-weight:600;margin-top:13px;color:var(--n800)}
+  .glossary dd{margin:2px 0 0 0;color:var(--n600)}
+  .sources{list-style:none;padding:0;margin:12px 0 0}
+  .sources li{padding:13px 16px;margin:9px 0;border-left:4px solid var(--b400)}
+  .sources .s-title{font-weight:600;font-size:14.5px}
+  .sources .s-meta{font-size:12.5px;color:var(--n500);margin:2px 0 5px}
+  .sources .s-why{font-size:13.5px;color:var(--n600)}
+  .note{background:var(--y50);border-color:var(--y200);border-left:4px solid var(--y400);font-size:13.5px;margin:18px 0;padding:14px 18px}
+  .note b{color:var(--n800)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--n500);border-top:1px solid var(--n30);border-bottom:1px solid var(--n30);padding:12px 0;margin:0 0 24px}
+  .meta b{color:var(--n800);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  a.mod{display:flex;flex-direction:column;gap:6px;background:var(--n0);border:1px solid var(--n30);border-radius:6px;padding:18px;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+  a.mod:hover{border-color:var(--b400);box-shadow:0 4px 12px rgba(9,30,66,.12);text-decoration:none}
+  .mod-num{font-size:11px;font-weight:700;color:var(--b500);background:var(--b50);letter-spacing:.05em;padding:2px 7px;border-radius:3px;align-self:flex-start}
+  .mod-title{font-size:16.5px;font-weight:600;line-height:1.3;color:var(--n800)}
+  .mod-desc{font-size:13.5px;color:var(--n600)}
+  .mod-topics{font-size:12.5px;color:var(--n500);margin-top:auto;padding-top:10px;border-top:1px solid var(--n20)}
+  .pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+  .pager a{background:var(--n10);border:1px solid var(--n30);border-radius:var(--radius);padding:9px 14px;text-decoration:none;font-size:13.5px;font-weight:600;color:var(--n600)}
+  .pager a:hover{background:var(--n20);color:var(--n800);text-decoration:none}
+  .site-footer{max-width:1120px;margin:0 auto;padding:0 40px 32px;font-size:12.5px;color:var(--n500)}
+  @media (max-width:900px){
+    .top-search{display:none}
+    .layout{display:block}
+    .sidebar{position:static;width:auto;max-height:none;border-right:0;border-bottom:1px solid var(--n30);padding:12px 14px}
+    .sidebar-nav{display:flex;flex-wrap:wrap;gap:2px 6px}
+    .sidebar-nav a{display:inline-block;padding:5px 9px;background:var(--n10)}
+    .sidebar-group{display:none}
+    .page-frame{padding:12px}
+    .page{padding:20px 18px 28px}
+    h1{font-size:25px}
+    .site-footer{padding:0 18px 24px}
+  }
+  @media print{
+    header.topbar,.sidebar,.pager{display:none}
+    body{background:#fff}
+    .layout{display:block}
+    .page-frame{padding:0}
+    .page{border:0;box-shadow:none;padding:0;max-width:none}
+    .case,.do,figure,li{break-inside:avoid}
+  }
+
+  .refs{background:var(--n0);border:1px solid var(--n30);border-radius:6px;padding:16px 20px;margin:14px 0}
+  .refs h3{margin:18px 0 8px;font-size:16px;font-weight:600;color:var(--n800)}
+  .refs h3:first-child{margin-top:0}
+  .refs .glossary{background:transparent;border:0;padding:0;margin:0}
+  .refs .sources{margin:0}
+  .refs .sources li{border:0;border-bottom:1px solid var(--n20);border-radius:0;padding:10px 0;margin:0;background:transparent}
+  .refs .sources li:last-child{border-bottom:0}
+
+  .intro a{color:var(--b400);text-decoration:none}
+  .intro a:hover{text-decoration:underline}
+  .sidebar-subnav{margin:2px 0 8px 12px;padding-left:8px;border-left:1px solid var(--n30)}
+  .sidebar-subnav a{font-size:12.5px;padding:5px 8px;margin:0;line-height:1.35}
+  .sidebar-subnav a.active{background:var(--b50);color:var(--b500);font-weight:600}
+  .sidebar-nav a.active-parent{color:var(--b500);font-weight:600}
+  @media (max-width:900px){.sidebar-subnav{display:flex;flex-wrap:wrap;border-left:0;margin:0 0 4px 8px;padding:0}.sidebar-subnav a{background:var(--n10)}}
+
+  .intro ol{list-style:none;padding-left:0;margin:0}
+  .intro li{margin:5px 0}
+
+  .theory{background:transparent;border:0;border-radius:0;padding:0;margin:14px 0;border-left:0}
+  .theory .tag{color:var(--n500)}
+
+
+  .mod-head{display:flex;align-items:flex-start;gap:10px}
+  .mod-title{flex:1;min-width:0;overflow-wrap:break-word}
+  .mod-desc{margin:0}
+  .mod-topics{display:block;width:100%}
+
+  .theory,.questions-card,.case,.do,.example,.errors,.proof,.task,.note,.glossary,.sources li,.refs,figure,.intro{border-radius:0!important}
+  .script{border-radius:0!important}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">IT</span>ИТ-Лидер <span>· практический курс</span></a>
+    <div class="top-search" aria-hidden="true">Поиск по страницам</div>
+    <div class="top-user"><span class="avatar">Р</span>Руководитель</div>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Навигация по курсу">
+  <div class="sidebar-title">ИТ-Лидер · практический курс</div>
+    <nav class="sidebar-nav">
+    <a href="index.html">Оглавление курса</a>
+    <a href="modul-1-kommunikacii.html">1. Коммуникация</a>
+    <a href="modul-2-komanda.html">2. Команда</a>
+    <a href="modul-3-iniciativa.html">3. Инициативность</a>
+    <a href="modul-4-organizaciya-raboty.html">4. Ресурсы и задачи</a>
+    <a href="modul-5-tekhnicheskaya-komanda.html">5. Техническая команда</a>
+    <a href="modul-6-strategiya.html">6. Стратегия</a>
+    <a href="modul-7-analiticheskoe-myshlenie.html">7. Аналитическое мышление</a>
+    <a href="praktikum.html">Практикум: чек-листы и задания</a>
+  </nav>
+</aside>
+<div class="page-frame">
+<main class="page">
+  <div class="crumbs"><a href="index.html">← Все модули</a> · <a href="modul-3-iniciativa.html">Модуль 3. Инициативность</a> · Тема 3 из 4</div>
+  <span class="eyebrow">Модуль 3 · тема 3 из 4</span>
+  <h1>3.3. Принятие решений в условиях неопределённости</h1>
+
+<div class="theory">
+    <span class="tag">Теория и инструменты</span>
+<h4>Проблема</h4>
+<p>Проект новый: рынок непонятен, данные у конкурентов не измерить, требования меняются каждую неделю. Вы привыкли действовать «по плану»: составить спецификацию, оценить задачи, распределить. Но план живёт два дня, сроки плывут, команда разочарована. Что делать?</p>
+<div class="questions-card">
+    <span class="tag">Вопросы, на которые ответит раздел</span>
+    <ul class="qlist">
+  <li>Как определить тип ситуации по Cynefin и почему для complex- и chaotic-контекстов нужны разные действия?</li>
+  <li>Какие эвристики искажают оценки и как их проверять?</li>
+  <li>Что такое цикл OODA и как он помогает действовать короткими циклами?</li>
+  <li>Когда переходить от анализа к эксперименту?</li>
+</ul>
+  </div>
+
+
+<h4>Что такое неопределённость и почему привычные планы не работают</h4>
+<p>Когда требования меняются, информации не хватает, а результат непредсказуем, схема «составить план → сделать → отчитаться» даёт сбой. Поэтому ситуации стоит классифицировать по типу, а не применять один подход ко всему. <b>Фреймворк Cynefin</b> (Дэйв Сноуден, Мэри Бун, HBR, 2007) делит их по характеру причинно-следственных связей на пять контекстов: <b>simple</b>, <b>complicated</b>, <b>complex</b>, <b>chaotic</b> и <b>disorder</b>. Disorder - состояние, когда неизвестно, какой контекст преобладает: разделите проблему на части и отнесите каждую к своему типу, затем действуйте по соответствующему порядку.</p>
+<figure>
+  <svg viewBox="0 0 760 420" role="img" aria-label="Фреймворк Cynefin: простой, сложный, комплексный, хаотический контексты и беспорядок в центре">
+    <g class="svg-label">
+      <rect x="20" y="20" width="340" height="170" rx="12" fill="#FFFAE6" stroke="#974F0C" stroke-width="1.5"/>
+      <text x="190" y="52" text-anchor="middle" font-weight="700" font-size="16" fill="#974F0C">SIMPLE (простой)</text>
+      <text x="190" y="74" text-anchor="middle" font-size="12" fill="#172B4D">Причинно-следственные связи очевидны</text>
+      <text x="190" y="108" text-anchor="middle" font-size="13.5" font-weight="700" fill="#172B4D">Sense → Categorize → Respond</text>
+      <text x="190" y="134" text-anchor="middle" font-size="12" fill="#6B778C">воспринять · классифицировать · ответить</text>
+      <text x="190" y="164" text-anchor="middle" font-size="11.5" fill="#6B778C">Известные практики, стандартные решения</text>
+      <rect x="400" y="20" width="340" height="170" rx="12" fill="#DEEBFF" stroke="#0052CC" stroke-width="1.5"/>
+      <text x="570" y="52" text-anchor="middle" font-weight="700" font-size="16" fill="#0052CC">COMPLICATED (сложный)</text>
+      <text x="570" y="74" text-anchor="middle" font-size="12" fill="#172B4D">Связи требуют анализа экспертов</text>
+      <text x="570" y="108" text-anchor="middle" font-size="13.5" font-weight="700" fill="#172B4D">Sense → Analyze → Respond</text>
+      <text x="570" y="134" text-anchor="middle" font-size="12" fill="#6B778C">воспринять · проанализировать · ответить</text>
+      <text x="570" y="164" text-anchor="middle" font-size="11.5" fill="#6B778C">Есть правильный ответ, нужна экспертиза</text>
+      <rect x="20" y="200" width="340" height="170" rx="12" fill="#F4F8FF" stroke="#0052CC" stroke-width="1.5"/>
+      <text x="190" y="232" text-anchor="middle" font-weight="700" font-size="16" fill="#0052CC">COMPLEX (комплексный)</text>
+      <text x="190" y="254" text-anchor="middle" font-size="12" fill="#172B4D">Связи видны только ретроспективно</text>
+      <text x="190" y="288" text-anchor="middle" font-size="13.5" font-weight="700" fill="#172B4D">Probe → Sense → Respond</text>
+      <text x="190" y="314" text-anchor="middle" font-size="12" fill="#6B778C">пробовать · воспринять · ответить</text>
+      <text x="190" y="344" text-anchor="middle" font-size="11.5" fill="#6B778C">Безопасные эксперименты, обратная связь</text>
+      <rect x="400" y="200" width="340" height="170" rx="12" fill="#EAE6FF" stroke="#6554C0" stroke-width="1.5"/>
+      <text x="570" y="232" text-anchor="middle" font-weight="700" font-size="16" fill="#6554C0">CHAOTIC (хаотический)</text>
+      <text x="570" y="254" text-anchor="middle" font-size="12" fill="#172B4D">Причинно-следственные связи неясны</text>
+      <text x="570" y="288" text-anchor="middle" font-size="13.5" font-weight="700" fill="#172B4D">Act → Sense → Respond</text>
+      <text x="570" y="314" text-anchor="middle" font-size="12" fill="#6B778C">действовать · воспринять · ответить</text>
+      <text x="570" y="344" text-anchor="middle" font-size="11.5" fill="#6B778C">Сначала стабилизировать ситуацию</text>
+      <circle cx="380" cy="195" r="52" fill="#ffffff" stroke="#172B4D" stroke-width="2"/>
+      <text x="380" y="184" text-anchor="middle" font-weight="700" font-size="14" fill="#172B4D">DISORDER</text>
+      <text x="380" y="201" text-anchor="middle" font-size="10.5" fill="#6B778C">неясно, какой</text>
+      <text x="380" y="215" text-anchor="middle" font-size="10.5" fill="#6B778C">контекст преобладает</text>
+    </g>
+  </svg>
+  <figcaption>Cynefin: пять контекстов и порядок действий (Snowden, Boone. A Leader’s Framework for Decision Making. HBR, November 2007).</figcaption>
+</figure>
+<h4>Как определить контекст и выбрать способ действий</h4>
+<p>В <b>simple</b> связи очевидны: воспринять, классифицировать, применить известное решение. В <b>complicated</b> нужен анализ экспертов: воспринять, проанализировать, ответить. В <b>complex</b> связи видны только ретроспективно: пробовать безопасные эксперименты, воспринимать результат, отвечать. В <b>chaotic</b> связи неясны: сначала действовать, чтобы стабилизировать ситуацию, затем воспринять и ответить. В <b>disorder</b> неясно, какой контекст преобладает. Разные действия нужны потому, что в complex нет готового ответа, который можно вычислить, а в chaotic опасно тратить время на анализ до остановки ущерба.</p>
+<h4>Эвристики и цикл OODA</h4>
+<p>Оценки в неопределённости искажаются <b>эвристиками</b> (Тверски, Канеман, 1974): <b>репрезентативность</b> - судим по сходству с категорией и игнорируем реальную частоту; <b>доступность</b> - судим по лёгкости припоминания примеров; <b>якорение</b> - оценка прилипает к первому числу. Проверяйте себя вопросами «на каких данных это основано?», «какова базовая частота?», просите независимую оценку. <b>Цикл OODA</b> Джона Бойда - наблюдать → ориентироваться → решать → действовать - помогает не ждать полной информации, а двигаться короткими циклами: сделать шаг, посмотреть на результат, скорректировать курс.</p>
+<h4>Когда переходить от анализа к эксперименту</h4>
+<p>В complex-ситуации переходите к безопасному эксперименту, когда связи видны только ретроспективно и экспертный анализ не даёт однозначного ответа. В complicated сначала привлекайте экспертизу; в chaotic - действуйте, чтобы остановить ущерб, и только потом анализируйте.</p>
+<h4>Пример</h4>
+<p>Команда запускает новую функцию, и рынок непредсказуем. Руководитель относит ситуацию к complex и вместо годового плана выбирает три гипотезы, которые можно проверить за две недели. После каждого эксперимента - короткое ревью: что узнали и что меняем. Решения принимаются быстрее, а изменение плана перестаёт восприниматься как провал.</p>
+<h4>На что обратить внимание</h4>
+<p>Не применяйте «план и контроль» в complex-контексте и не удивляйтесь, что план не работает. Не требуйте полной информации перед решением - это затягивает цикл. Замечайте собственные искажения: «мне кажется, это займёт неделю» часто основано на одном похожем случае. И не путайте сложную экспертизу с комплексной неопределённостью: в первом случае нужен эксперт, во втором - эксперимент.</p>
+  </div>
+
+  <div class="case">
+    <span class="tag">Пример для разбора</span>
+    <p>Вы выводите внутренний сервис для другой компании: неизвестно, какая часть пользователей им воспользуется и какие требования понадобятся, а руководство ждёт план на квартал. Два прошлых прогноза по спросу не сбылись, и команда всё меньше доверяет собственным оценкам.</p>
+  </div>
+
+  <div class="do">
+    <span class="tag">Что делать</span>
+    <ol class="steps">
+      <li><b>Сначала определите тип ситуации (Cynefin).</b> Фреймворк Дэйва Сноудена и Мэри Бун (HBR, 2007) делит контексты на пять типов:
+        <ul class="clean">
+          <li><b>Simple (простой)</b> - причинно-следственные связи очевидны: <i>воспринять → классифицировать → ответить</i>. Например, стандартный инцидент с известным решением.</li>
+          <li><b>Complicated (сложный)</b> - связи требуют анализа экспертов: <i>воспринять → проанализировать → ответить</i>. Например, выбор архитектуры, где есть правильный ответ.</li>
+          <li><b>Complex (комплексный)</b> - связи видны только ретроспективно: <i>пробовать → воспринять → ответить</i>. Например, новый продукт или изменение поведения пользователей.</li>
+          <li><b>Chaotic (хаотический)</b> - связи неясны: <i>действовать → воспринять → ответить</i>. Например, авария на проде: сначала стабилизировать, потом разбираться.</li>
+          <li><b>Disorder (беспорядок)</b> - неясно, какой из четырёх контекстов преобладает.</li>
+        </ul>
+      </li>
+      <li><b>Применяйте подход под тип.</b> В complex-контексте не пытайтесь угадать правильный ответ - ставьте безопасные эксперименты, собирайте обратную связь, сокращайте циклы. В chaotic - действуйте первым, потом разбирайтесь. В complicated - привлекайте экспертов и анализируйте.</li>
+      <li><b>Проверяйте свои оценки на предвзятость.</b> Тверски и Канеман (1974) описали три эвристики, которые дают систематические искажения: <b>репрезентативность</b> (судим по сходству с стереотипом и игнорируем реальную частоту), <b>доступность</b> (судим по лёгкости припоминания примеров), <b>якорение</b> (оценка «прилипает» к первому числу или чужой оценке). Практическая защита - задавайте вопрос «на каких данных основана оценка?», просите независимую оценку и сравнивайте с базовой частотой.</li>
+      <li><b>Держите темп решения (цикл OODA).</b> Джон Бойд предложил цикл <b>Наблюдать → Ориентироваться → Решать → Действовать</b>. В детальной версии ориентация находится в центре и цикл пронизан обратными связями. Смысл для руководителя: не «ждать полной информации», а двигаться короткими циклами, ориентироваться по обратной связи и корректировать курс.</li>
+    </ol>
+  </div>
+
+  <div class="two">
+    <div class="example">
+      <span class="tag">Вопросы самопроверки оценки</span>
+      <ul class="clean">
+        <li>На каких данных основана эта оценка? Какой у меня трек-рекорд по таким оценкам?</li>
+        <li>Не привязался ли я к первой цифре, которую услышал?</li>
+        <li>Привожу примеры, которые легко вспомнить, или реальную статистику?</li>
+      </ul>
+    </div>
+    <div class="example">
+      <span class="tag">Мини-цикл OODA для решения</span>
+      <ul class="clean">
+        <li><b>Наблюдать:</b> что реально происходит (факты, метрики, обратная связь).</li>
+        <li><b>Ориентироваться:</b> как это соотносится с целями и прошлым опытом.</li>
+        <li><b>Решать:</b> какой следующий шаг.</li>
+        <li><b>Действовать:</b> выполнить и наблюдать результат.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="example">
+    <span class="tag">Как это выглядит в работе</span>
+    <p>Команда запускает новую функцию, и рынок непредсказуем. Вы честно относите ситуацию к complex и вместо годового плана выбираете три гипотезы, которые можно проверить за две недели. После каждого эксперимента - короткое ревью: что узнали, что меняем. Решения принимаются быстрее, а команда перестаёт воспринимать изменение плана как провал.</p>
+  </div>
+
+  <div class="errors">
+    <span class="tag">Типичные ошибки</span>
+    <ul class="clean">
+      <li>Применять «план и контроль» в complex-контексте и удивляться, что план не работает.</li>
+      <li>Требовать полной информации перед решением и затягивать цикл.</li>
+      <li>Не замечать собственных искажений: «мне кажется, что это займёт неделю» на основе одного похожего случая.</li>
+    </ul>
+  </div>
+
+    
+
+  <div class="pager">
+    <a href="modul-3-2-proaktivnoe-upravlenie.html">← Тема 3.2</a>
+    <a href="modul-3-4-delegirovanie.html">Тема 3.4 →</a>
+  </div>
+
+</main>
+</div>
+</div>
+<footer class="site-footer">
+  Содержание - практикум на основе внешних источников, перечисленных выше; права принадлежат их авторам.
+</footer>
+
+
+</body>
+</html>
