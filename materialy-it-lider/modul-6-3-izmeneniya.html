@@ -15,8 +15,8 @@
     --radius:4px;
   }
   *{box-sizing:border-box}
-  html{background:var(--n10)}
-  body{margin:0;background:var(--n10);color:var(--n800);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,"Helvetica Neue",sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  html{background:#fff}
+  body{margin:0;background:#fff;color:var(--n800);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,"Helvetica Neue",sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
   a{color:var(--b400);text-decoration:none}
   a:hover{text-decoration:underline}
   header.topbar{position:sticky;top:0;z-index:30;background:var(--n0);border-bottom:1px solid var(--n30);height:56px}
@@ -25,19 +25,19 @@
   .brand:hover{text-decoration:none}
   .brand-mark{width:28px;height:28px;border-radius:4px;background:var(--b400);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;letter-spacing:-.02em}
   .brand span{font-weight:400;color:var(--n500)}
-  .top-search{flex:0 1 360px;min-width:120px;margin-left:10px;background:var(--n10);border:1px solid var(--n30);border-radius:var(--radius);padding:6px 12px;color:var(--n500);font-size:13px;display:flex;align-items:center;gap:8px}
+  .top-search{flex:0 1 360px;min-width:120px;margin-left:auto;background:var(--n10);border:1px solid var(--n30);border-radius:var(--radius);padding:6px 12px;color:var(--n500);font-size:13px;display:flex;align-items:center;gap:8px}
   .top-search:before{content:"⌕";font-size:16px;line-height:1;color:var(--n500)}
-  .top-user{margin-left:auto;display:flex;align-items:center;gap:9px;font-size:13px;color:var(--n600);white-space:nowrap}
+  \.top-user{margin-left:0;display:flex;align-items:center;gap:9px;font-size:13px;color:var(--n600);white-space:nowrap}
   .avatar{width:28px;height:28px;border-radius:50%;background:var(--p400);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
-  .layout{display:flex;align-items:flex-start;min-height:calc(100vh - 56px)}
-  .sidebar{width:280px;flex:0 0 280px;background:var(--n0);border-right:1px solid var(--n30);padding:18px 10px 40px;position:sticky;top:56px;max-height:calc(100vh - 56px);overflow:auto}
+  .layout{display:flex;align-items:stretch;min-height:calc(100vh - 56px)}
+  .sidebar{width:280px;flex:0 0 280px;background:var(--n20);padding:18px 10px 40px;position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto}
   .sidebar-title{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--n500);padding:0 10px 8px}
   .sidebar-group{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--n500);padding:16px 10px 6px}
   .sidebar-nav a{display:block;padding:7px 10px;border-radius:var(--radius);color:var(--n600);font-size:13.5px;line-height:1.35;text-decoration:none;margin:1px 0}
   .sidebar-nav a:hover{background:var(--n10);color:var(--n800);text-decoration:none}
   .sidebar-nav a.active{background:var(--b50);color:var(--b500);font-weight:600}
-  .page-frame{flex:1;min-width:0;padding:18px 24px 56px}
-  .page{max-width:1120px;margin:0 auto;background:var(--n0);border:1px solid var(--n30);border-radius:6px;padding:26px 40px 40px;box-shadow:0 1px 2px rgba(9,30,66,.08)}
+  .page-frame{flex:1;min-width:0;padding:18px 24px 56px;display:flex;flex-direction:column}
+  .page{max-width:1120px;margin:0 auto;background:transparent;padding:26px 40px 40px;flex:1 0 auto}
   .crumbs{font-size:13px;color:var(--n500);margin-bottom:14px}
   .crumbs a{color:var(--b400);text-decoration:none}
   .eyebrow{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--b500);background:var(--b50);padding:3px 8px;border-radius:3px;margin-bottom:10px}
@@ -118,7 +118,7 @@
   @media (max-width:900px){
     .top-search{display:none}
     .layout{display:block}
-    .sidebar{position:static;width:auto;max-height:none;border-right:0;border-bottom:1px solid var(--n30);padding:12px 14px}
+    .sidebar{position:static;width:auto;max-height:none;height:auto;border-right:0;border-bottom:1px solid var(--n30);padding:12px 14px}
     .sidebar-nav{display:flex;flex-wrap:wrap;gap:2px 6px}
     .sidebar-nav a{display:inline-block;padding:5px 9px;background:var(--n10)}
     .sidebar-group{display:none}
@@ -180,15 +180,22 @@
 <aside class="sidebar" aria-label="Навигация по курсу">
   <div class="sidebar-title">ИТ-Лидер · практический курс</div>
     <nav class="sidebar-nav">
-    <a href="index.html">Оглавление курса</a>
+        <a href="index.html">Оглавление курса</a>
     <a href="modul-1-kommunikacii.html">1. Коммуникация</a>
     <a href="modul-2-komanda.html">2. Команда</a>
     <a href="modul-3-iniciativa.html">3. Инициативность</a>
     <a href="modul-4-organizaciya-raboty.html">4. Ресурсы и задачи</a>
     <a href="modul-5-tekhnicheskaya-komanda.html">5. Техническая команда</a>
-    <a href="modul-6-strategiya.html">6. Стратегия</a>
+    <a href="modul-6-strategiya.html" class="active-parent">6. Стратегия</a>
+    <div class="sidebar-subnav">
+      <a href="modul-6-1-strategiya.html">6.1 Стратегия развития</a>
+      <a href="modul-6-2-celepolaganie-okr.html">6.2 Целеполагание, OKR</a>
+      <a href="modul-6-3-izmeneniya.html" class="active">6.3 Управление изменениями</a>
+      <a href="modul-6-4-integraciya-biznes.html">6.4 Интеграция в бизнес</a>
+    </div>
     <a href="modul-7-analiticheskoe-myshlenie.html">7. Аналитическое мышление</a>
     <a href="praktikum.html">Практикум: чек-листы и задания</a>
+  
   </nav>
 </aside>
 <div class="page-frame">
