@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.2. Система управления проектами: принципы и выбор подхода - Управление проектами и командами</title>
+<style>
+
+  :root{
+    --n0:#ffffff; --n10:#f4f5f7; --n20:#ebecf0; --n30:#dfe1e6; --n40:#c1c7d0;
+    --n500:#6b778c; --n600:#505f79; --n800:#172b4d; --n900:#091e42;
+    --b400:#0052cc; --b500:#0747a6; --b50:#deebff; --b75:#b3d4ff;
+    --g50:#e3fcef; --g200:#79f2c0; --g300:#57d9a3; --g500:#00875a;
+    --y50:#fffae6; --y200:#ffe380; --y400:#ffab00; --y600:#ff8b00;
+    --r50:#ffebe6; --r200:#ffbdad; --r400:#de350b; --p50:#eae6ff; --p200:#c0b6f2; --p400:#6554c0;
+    --radius:4px;
+  }
+  *{box-sizing:border-box}
+  html{background:var(--n10)}
+  body{margin:0;background:var(--n10);color:var(--n800);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,"Helvetica Neue",sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--b400);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header.topbar{position:sticky;top:0;z-index:30;background:var(--n0);border-bottom:1px solid var(--n30);height:56px}
+  .topbar-inner{height:56px;display:flex;align-items:center;gap:16px;padding:0 20px;max-width:1600px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--n800);text-decoration:none;white-space:nowrap}
+  .brand:hover{text-decoration:none}
+  .brand-mark{width:28px;height:28px;border-radius:4px;background:var(--b400);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;letter-spacing:-.02em}
+  .brand span{font-weight:400;color:var(--n500)}
+  .top-search{flex:0 1 360px;min-width:120px;margin-left:10px;background:var(--n10);border:1px solid var(--n30);border-radius:var(--radius);padding:6px 12px;color:var(--n500);font-size:13px;display:flex;align-items:center;gap:8px}
+  .top-search:before{content:"⌕";font-size:16px;line-height:1;color:var(--n500)}
+  .top-user{margin-left:auto;display:flex;align-items:center;gap:9px;font-size:13px;color:var(--n600);white-space:nowrap}
+  .avatar{width:28px;height:28px;border-radius:50%;background:var(--p400);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+  .layout{display:flex;align-items:flex-start;min-height:calc(100vh - 56px)}
+  .sidebar{width:280px;flex:0 0 280px;background:var(--n0);border-right:1px solid var(--n30);padding:18px 10px 40px;position:sticky;top:56px;max-height:calc(100vh - 56px);overflow:auto}
+  .sidebar-title{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--n500);padding:0 10px 8px}
+  .sidebar-group{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--n500);padding:16px 10px 6px}
+  .sidebar-nav a{display:block;padding:7px 10px;border-radius:var(--radius);color:var(--n600);font-size:13.5px;line-height:1.35;text-decoration:none;margin:1px 0}
+  .sidebar-nav a:hover{background:var(--n10);color:var(--n800);text-decoration:none}
+  .sidebar-nav a.active{background:var(--b50);color:var(--b500);font-weight:600}
+  .page-frame{flex:1;min-width:0;padding:18px 24px 56px}
+  .page{max-width:1120px;margin:0 auto;background:var(--n0);border:1px solid var(--n30);border-radius:6px;padding:26px 40px 40px;box-shadow:0 1px 2px rgba(9,30,66,.08)}
+  .crumbs{font-size:13px;color:var(--n500);margin-bottom:14px}
+  .crumbs a{color:var(--b400);text-decoration:none}
+  .eyebrow{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--b500);background:var(--b50);padding:3px 8px;border-radius:3px;margin-bottom:10px}
+  h1{font-size:30px;line-height:1.2;font-weight:600;letter-spacing:-.01em;color:var(--n800);margin:0 0 10px}
+  .lead{font-size:16px;line-height:1.55;color:var(--n600);max-width:80ch;margin:0 0 22px}
+  h2{font-size:22px;line-height:1.3;font-weight:600;color:var(--n800);margin:34px 0 12px;padding-top:18px;border-top:1px solid var(--n30);letter-spacing:-.01em}
+  h3{font-size:17px;font-weight:600;color:var(--n800);margin:26px 0 8px}
+  h4{font-size:15px;font-weight:600;color:var(--n800);margin:18px 0 6px}
+  p{margin:0 0 12px;max-width:82ch}
+  ul.clean,ol.steps{margin:6px 0 12px;padding-left:22px}
+  ul.clean li,ol.steps li{margin:5px 0}
+  .intro{background:var(--n10);border:1px solid var(--n30);border-radius:6px;padding:16px 20px;margin:0 0 24px}
+  .intro h2{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--n500);border:0;padding:0;margin:0 0 8px}
+  .intro ol{margin:0;padding-left:20px}
+  .intro li{margin:4px 0}
+  .theory,.questions-card,.case,.do,.example,.errors,.proof,.task,.note,.glossary,.sources li{background:var(--n0);border:1px solid var(--n30);border-radius:6px;padding:15px 18px;margin:14px 0}
+  .theory{background:#f7faff;border-color:var(--b75);border-left:4px solid var(--b400)}
+  .questions-card{background:var(--y50);border-color:var(--y200);border-left:4px solid var(--y400);margin:14px 0}
+  .case{background:#fffaf2;border-color:#ffd591;border-left:4px solid var(--y600)}
+  .do{background:var(--g50);border-color:#abf5d1;border-left:4px solid var(--g500)}
+  .example{background:var(--n10);border-color:var(--n30);border-left:4px solid var(--n500)}
+  .errors{background:var(--r50);border-color:var(--r200);border-left:4px solid var(--r400)}
+  .proof{background:#fafbfc;border-color:var(--n30);border-left:4px solid var(--n40);font-size:13.5px;color:var(--n600)}
+  .proof b{color:var(--n800)}
+  .task{background:var(--p50);border-color:var(--p200);border-left:4px solid var(--p400);color:var(--n800);padding:20px 24px;margin:18px 0}
+  .task h3{margin:0 0 8px;color:var(--n800)}
+  .task a{color:var(--b400)}
+  .tag{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px;color:var(--n500)}
+  .theory .tag{color:var(--b500)}
+  .questions-card .tag{color:var(--y600)}
+  .case .tag{color:var(--y600)}
+  .do .tag{color:var(--g500)}
+  .example .tag{color:var(--n600)}
+  .errors .tag{color:var(--r400)}
+  .theory h4{font-size:16px;margin:20px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--n30);color:var(--n800)}
+  .theory h4:first-of-type{margin-top:0}
+  .theory p:last-child,.theory ul:last-child{margin-bottom:0}
+  .qlist{margin:6px 0 0;padding-left:20px}
+  .qlist li{margin:4px 0}
+  .io{display:block;margin:4px 0 0}
+  .io:first-of-type{margin-top:0}
+  .io b{color:var(--b500)}
+  .questions-card .qlist{margin-top:4px}
+  .case p:last-child,.do p:last-child,.example p:last-child,.proof p:last-child,.errors p:last-child,.task p:last-child{margin-bottom:0}
+  .script{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.55;background:#172b4d;color:#deebff;border-radius:4px;padding:14px 16px;margin:10px 0;white-space:pre-wrap}
+  .script .who{color:#79f2c0;font-weight:700}
+  .checklist{list-style:none;padding:0;margin:10px 0 16px}
+  .checklist li{padding:7px 0 7px 28px;position:relative;border-bottom:1px solid var(--n20);max-width:88ch}
+  .checklist li:before{content:"☐";position:absolute;left:2px;top:5px;font-size:17px;color:var(--b400)}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  figure{margin:16px 0;background:var(--n0);border:1px solid var(--n30);border-radius:6px;padding:16px 18px}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font-size:12.5px;color:var(--n500);margin-top:8px}
+  .svg-label{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .glossary{background:var(--n0);padding:6px 20px}
+  .glossary dt{font-weight:600;margin-top:13px;color:var(--n800)}
+  .glossary dd{margin:2px 0 0 0;color:var(--n600)}
+  .sources{list-style:none;padding:0;margin:12px 0 0}
+  .sources li{padding:13px 16px;margin:9px 0;border-left:4px solid var(--b400)}
+  .sources .s-title{font-weight:600;font-size:14.5px}
+  .sources .s-meta{font-size:12.5px;color:var(--n500);margin:2px 0 5px}
+  .sources .s-why{font-size:13.5px;color:var(--n600)}
+  .note{background:var(--y50);border-color:var(--y200);border-left:4px solid var(--y400);font-size:13.5px;margin:18px 0;padding:14px 18px}
+  .note b{color:var(--n800)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--n500);border-top:1px solid var(--n30);border-bottom:1px solid var(--n30);padding:12px 0;margin:0 0 24px}
+  .meta b{color:var(--n800);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  a.mod{display:flex;flex-direction:column;gap:6px;background:var(--n0);border:1px solid var(--n30);border-radius:6px;padding:18px;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+  a.mod:hover{border-color:var(--b400);box-shadow:0 4px 12px rgba(9,30,66,.12);text-decoration:none}
+  .mod-num{font-size:11px;font-weight:700;color:var(--b500);background:var(--b50);letter-spacing:.05em;padding:2px 7px;border-radius:3px;align-self:flex-start}
+  .mod-title{font-size:16.5px;font-weight:600;line-height:1.3;color:var(--n800)}
+  .mod-desc{font-size:13.5px;color:var(--n600)}
+  .mod-topics{font-size:12.5px;color:var(--n500);margin-top:auto;padding-top:10px;border-top:1px solid var(--n20)}
+  .pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+  .pager a{background:var(--n10);border:1px solid var(--n30);border-radius:var(--radius);padding:9px 14px;text-decoration:none;font-size:13.5px;font-weight:600;color:var(--n600)}
+  .pager a:hover{background:var(--n20);color:var(--n800);text-decoration:none}
+  .site-footer{max-width:1120px;margin:0 auto;padding:0 40px 32px;font-size:12.5px;color:var(--n500)}
+  @media (max-width:900px){
+    .top-search{display:none}
+    .layout{display:block}
+    .sidebar{position:static;width:auto;max-height:none;border-right:0;border-bottom:1px solid var(--n30);padding:12px 14px}
+    .sidebar-nav{display:flex;flex-wrap:wrap;gap:2px 6px}
+    .sidebar-nav a{display:inline-block;padding:5px 9px;background:var(--n10)}
+    .sidebar-group{display:none}
+    .page-frame{padding:12px}
+    .page{padding:20px 18px 28px}
+    h1{font-size:25px}
+    .site-footer{padding:0 18px 24px}
+  }
+  @media print{
+    header.topbar,.sidebar,.pager{display:none}
+    body{background:#fff}
+    .layout{display:block}
+    .page-frame{padding:0}
+    .page{border:0;box-shadow:none;padding:0;max-width:none}
+    .case,.do,figure,li{break-inside:avoid}
+  }
+
+  .refs{background:var(--n0);border:1px solid var(--n30);border-radius:6px;padding:16px 20px;margin:14px 0}
+  .refs h3{margin:18px 0 8px;font-size:16px;font-weight:600;color:var(--n800)}
+  .refs h3:first-child{margin-top:0}
+  .refs .glossary{background:transparent;border:0;padding:0;margin:0}
+  .refs .sources{margin:0}
+  .refs .sources li{border:0;border-bottom:1px solid var(--n20);border-radius:0;padding:10px 0;margin:0;background:transparent}
+  .refs .sources li:last-child{border-bottom:0}
+
+  .intro a{color:var(--b400);text-decoration:none}
+  .intro a:hover{text-decoration:underline}
+  .sidebar-subnav{margin:2px 0 8px 12px;padding-left:8px;border-left:1px solid var(--n30)}
+  .sidebar-subnav a{font-size:12.5px;padding:5px 8px;margin:0;line-height:1.35}
+  .sidebar-subnav a.active{background:var(--b50);color:var(--b500);font-weight:600}
+  .sidebar-nav a.active-parent{color:var(--b500);font-weight:600}
+  @media (max-width:900px){.sidebar-subnav{display:flex;flex-wrap:wrap;border-left:0;margin:0 0 4px 8px;padding:0}.sidebar-subnav a{background:var(--n10)}}
+
+  .intro ol{list-style:none;padding-left:0;margin:0}
+  .intro li{margin:5px 0}
+
+  .theory{background:transparent;border:0;border-radius:0;padding:0;margin:14px 0;border-left:0}
+  .theory .tag{color:var(--n500)}
+
+
+  .mod-head{display:flex;align-items:flex-start;gap:10px}
+  .mod-title{flex:1;min-width:0;overflow-wrap:break-word}
+  .mod-desc{margin:0}
+  .mod-topics{display:block;width:100%}
+
+  .theory,.questions-card,.case,.do,.example,.errors,.proof,.task,.note,.glossary,.sources li,.refs,figure,.intro{border-radius:0!important}
+  .script{border-radius:0!important}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">УП</span>Управление проектами <span>· и командами</span></a>
+    <div class="top-search" aria-hidden="true">Поиск по страницам</div>
+    <div class="top-user"><span class="avatar">Р</span>Руководитель</div>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Навигация по курсу">
+  <div class="sidebar-title">Управление проектами и командами · практикум</div>
+    <nav class="sidebar-nav">
+        <a href="index.html">Оглавление курса</a>
+    <a href="modul-1-osnovy-upravleniya-proektami.html" class="active-parent">1. Основы управления проектами</a>
+    <div class="sidebar-subnav">
+      <a href="modul-1-1-proekt-i-proektnyy-menedzhment.html">1.1 Проект и проектный менеджмент</a>
+      <a href="modul-1-2-sistema-upravleniya.html" class="active">1.2 Система управления проектом</a>
+      <a href="modul-1-3-rolevaya-model.html">1.3 Ролевая модель проекта</a>
+    </div>
+    <a href="modul-2-dokumenty-i-artefakty-proekta.html">2. Документы и артефакты проекта</a>
+    <a href="modul-3-realizaciya-proekta.html">3. Реализация проекта</a>
+    <a href="modul-4-tekhnologii-effektivnogo-upravleniya.html">4. Технологии эффективного управления</a>
+    <a href="praktikum.html">Практикум: чек-листы и задания</a>
+  
+  </nav>
+</aside>
+<div class="page-frame">
+<main class="page">
+  <div class="crumbs"><a href="index.html">← Все модули</a> · <a href="modul-1-osnovy-upravleniya-proektami.html">Модуль 1. Основы управления проектами</a> · Тема 2 из 3</div>
+  <span class="eyebrow">Модуль 1 · тема 2 из 3</span>
+  <h1>1.2. Система управления проектами: принципы и выбор подхода</h1>
+
+<div class="theory">
+    <span class="tag">Теория и инструменты</span>
+<h4>Проблема</h4>
+<p>Команда разработки давно работает «по Scrum», но проект по переводу бухгалтерии на новую систему всё равно срывается: спринты идут, а у заказчика нет понимания, когда будет финальный результат. Руководитель чувствует, что выбранный подход не подходит под задачу, но не понимает, по каким признакам это заметить заранее. Как выбрать способ управления, который действительно подходит проекту?</p>
+<div class="questions-card">
+    <span class="tag">Вопросы, на которые ответит раздел</span>
+    <ul class="qlist">
+  <li>Из чего складывается система управления проектом?</li>
+  <li>Что такое ограничения проекта и как они связаны между собой?</li>
+  <li>Чем отличаются каскадный, гибкий и гибридный подходы?</li>
+  <li>По каким признакам выбирают подход к управлению?</li>
+</ul>
+  </div>
+
+<h4>Что такое система управления проектом</h4>
+<p><b>Система управления проектом</b> - это совокупность принципов, процессов, инструментов и ролей, с помощью которых проект доводится до результата. Она отвечает на четыре вопроса: что делаем (содержание), к какому сроку (время), с каким бюджетом (стоимость) и с каким качеством. В PMBOK Guide эти элементы называют конкурирующими ограничениями: изменение одного почти всегда затрагивает остальные. Например, сокращение срока без изменения бюджета требует либо уменьшения содержания, либо снижения качества.</p>
+
+<h4>Треугольник ограничений</h4>
+<p>Классический образ системы управления - треугольник ограничений: содержание, сроки и стоимость. PMI описывает связь «содержание - время - бюджет» и добавляет качество и риски как факторы, которые влияют на баланс.</p>
+<p><span class="io"><b>Зачем:</b></span> осознанно видеть, что нельзя изменить один параметр проекта, не затронув другие: не бывает «быстро, дёшево и со всем функционалом». <span class="io"><b>Что даёт:</b></span> понимание связи «содержание - время - бюджет - качество - риски», на опоре которого руководитель может честно оценить последствия изменения. <span class="io"><b>Как применяется:</b></span> перед любым изменением определите, какой угол треугольника сдвигается и чем это придётся компенсировать (содержание, срок или бюджет), и не обещайте невозможного. Если заказчик просит «сделать раньше», сразу озвучивайте, что сокращается: содержание или уходит на это бюджет.</p>
+<figure>
+<svg viewBox="0 0 400 260" role="img" aria-label="Треугольник ограничений проекта: содержание, сроки, стоимость, в центре качество">
+<g class="svg-label" font-size="15">
+<polygon points="200,40 60,230 340,230" fill="#DEEBFF" stroke="#0052CC" stroke-width="2"/>
+<text x="200" y="120" text-anchor="middle" font-weight="700" fill="#0052CC">Содержание</text>
+<text x="120" y="215" text-anchor="middle" font-weight="700" fill="#0052CC">Стоимость</text>
+<text x="285" y="215" text-anchor="middle" font-weight="700" fill="#0052CC">Сроки</text>
+<circle cx="200" cy="200" r="26" fill="#FFFFF0" stroke="#FFAB00" stroke-width="2"/>
+<text x="200" y="205" text-anchor="middle" font-size="13" font-weight="700" fill="#974F0C">Качество</text>
+</g>
+</svg>
+<figcaption>Треугольник ограничений проекта. Источник: PMI (трикон ограничений, PMBOK Guide).</figcaption>
+</figure>
+
+<h4>Подходы к управлению</h4>
+<p>Способ управления зависит от того, насколько заранее понятны требования и стабильна среда. Существует три базовых подхода.</p>
+<p><b>Каскадный подход (Waterfall)</b> предполагает последовательные стадии: требования, проектирование, разработка, тестирование, внедрение. Каждая стадия завершается до начала следующей. Его применяют, когда требования ясны заранее и менять их дорого: строительство, аппаратное обеспечение, проекты со строгими регламентами.</p>
+<p><b>Гибкий подход (Agile)</b> разбивает работу на короткие итерации, в каждой из которых создаётся работающий результат. Он подходит, когда требования уточняются по ходу и важна быстрая обратная связь от пользователя: продукты, сервисы, программное обеспечение с меняющимся функционалом.</p>
+<p><b>Гибридный подход</b> сочетает элементы обоих: например, жёстко фиксированный срок и бюджет стартапа (как в каскадной модели) сочетаются с итеративной разработкой деталей (как в Agile). PMI в рекомендациях подчёркивает, что выбор между Agile и каскадом давно перестал быть бинарным, и подход адаптируется под конкретный проект.</p>
+<p><span class="io"><b>Зачем:</b></span> выбрать способ управления, который отвечает свойствам задачи, а не «перейти на Agile ради моды» - иначе подход не помогает, а мешает. <span class="io"><b>Что даёт:</b></span> понимание трёх базовых подходов и критериев выбора: насколько понятны требования и насколько они могут меняться, размер команды, строгость регламентов, цена задержки. <span class="io"><b>Как применяется:</b></span> оцените неопределённость требований: если они ясны и не изменятся - уместен каскад; если разрабатываются в процессе - эффективнее итерации; при жёстком сроке/бюджете и неясных деталях - гибрид. Чем выше неопределённость, тем больше смысла в короткой итерации с обратной связью; чем строже регламент и масштабнее одноразовый результат - тем чаще каскад или гибрид.</p>
+<figure>
+<svg viewBox="0 0 760 150" role="img" aria-label="Три подхода к управлению проектом: каскадный, гибкий, гибридный">
+<g class="svg-label" font-size="12.5">
+<rect x="14" y="30" width="230" height="92" rx="12" fill="#DEEBFF" stroke="#0052CC" stroke-width="1.5"/>
+<text x="129" y="52" text-anchor="middle" font-weight="700" fill="#0052CC" font-size="13">Каскадный (Waterfall)</text>
+<text x="129" y="74" text-anchor="middle" fill="#172B4D">стадии строго по</text>
+<text x="129" y="90" text-anchor="middle" fill="#172B4D">очереди, результат в конце</text>
+<text x="129" y="108" text-anchor="middle" fill="#172B4D">требования ясны заранее</text>
+<rect x="264" y="30" width="230" height="92" rx="12" fill="#DEEBFF" stroke="#0052CC" stroke-width="1.5"/>
+<text x="379" y="52" text-anchor="middle" font-weight="700" fill="#0052CC" font-size="13">Гибкий (Agile)</text>
+<text x="379" y="74" text-anchor="middle" fill="#172B4D">короткие итерации</text>
+<text x="379" y="90" text-anchor="middle" fill="#172B4D">работающий результат</text>
+<text x="379" y="108" text-anchor="middle" fill="#172B4D">требования уточняются</text>
+<rect x="514" y="30" width="230" height="92" rx="12" fill="#FFFAE6" stroke="#974F0C" stroke-width="1.5"/>
+<text x="629" y="52" text-anchor="middle" font-weight="700" fill="#974F0C" font-size="13">Гибридный (Hybrid)</text>
+<text x="629" y="74" text-anchor="middle" fill="#172B4D">срок и бюджет жёсткие,</text>
+<text x="629" y="90" text-anchor="middle" fill="#172B4D">детали - итерациями,</text>
+<text x="629" y="108" text-anchor="middle" fill="#172B4D">подход адаптируют</text>
+</g>
+</svg>
+<figcaption>Три подхода к управлению проектом. Источник: PMBOK Guide, рекомендации PMI.</figcaption>
+</figure>
+
+<h4>Как выбрать подход</h4>
+<p>Выбор стоит делать по двум признакам: насколько известны требования и насколько они могут меняться. Если требования понятны и не изменятся, уместен каскад. Если требования разрабатываются в процессе и меняются, эффективнее итерации. Дополнительные сигналы: размер команды, строгость внешних регламентов и цена задержки. Чем выше неопределённость требований, тем больше смысла в короткой итерации с обратной связью, а чем строже регламент и масштабнее одноразовый результат - тем чаще выбирают каскад или гибрид.</p>
+
+<h4>Проектный офис (PMO)</h4>
+<p>Когда проектов несколько, систему управления помогает поддерживать <b>проектный офис</b> (PMO) - структура, которая стандартизирует процессы управления, общие методологии, инструменты и накопление опыта. PMBOK определяет PMO как структуру, которая стандартизирует процессы управления проектами и облегчает обмен ресурсами и методиками.</p>
+<p><span class="io"><b>Зачем:</b></span> поддерживать единую систему управления, когда проектов несколько, а не у каждого PM свои шаблоны и правила. <span class="io"><b>Что даёт:</b></span> стандартные процессы, общие методологии и инструменты, накопление опыта и обмен ресурсами между проектами. <span class="io"><b>Как применяется:</b></span> создавайте PMO при портфеле из нескольких проектов, чтобы задать общие шаблоны и правила, которые экономит время. Для одного небольшого проекта PMO необязателен - система управления поддерживается самим руководителем.</p>
+
+<h4>Порядок действий</h4>
+<ol class="steps">
+<li>Выпишите ограничения проекта: содержание, срок, бюджет, качество.</li>
+<li>Оцените неопределённость требований: они стабильны или будут меняться?</li>
+<li>Выберите подход: каскад, гибрид или итерации; при высокой неопределённости - гибкие практики.</li>
+<li>Зафиксируйте систему управления: процессы, инструменты и ответственных (подробнее в модуле 2).</li>
+<li>Раз в месяц проверяйте, что выбранный подход всё ещё подходит, и корректируйте его.</li>
+</ol>
+
+<h4>Пример</h4>
+<p>Проект по разработке нового модуля оплаты начинается по каскаду, но требования к интерфейсу оказались неясными. Вместо затяжной стадии «требования» команда переключается на гибрид: срок и бюджет остаются жёсткими, а интерфейс делается короткими итерациями с показом заказчику каждые две недели. Это сохраняет контроль за рамками и одновременно даёт обратную связь по самым неопределённым частям.</p>
+
+<h4>На что обратить внимание</h4>
+<p>Главная ошибка - менять подход ради моды, а не ради свойств задачи: «перешли на Agile» не решает проблему, если причина срыва была в отсутствии плана сроков. Вторая ошибка - смешивать жёсткий каскад и гибкие итерации без явных границ, из-за чего ни один процесс не работает до конца. Помните: подход - это инструмент, который выбирают под ограничения проекта, а не самоцель.</p>
+</div>
+
+  <div class="case">
+    <span class="tag">Пример для разбора</span>
+    <p>Госбанк вводит обязательный отчёт по каналам связи, который нужно сдать через четыре месяца. Требования задаются регламентом и не могут меняться, но часть данных приходится собирать вручную и уточнять. Опытная команда привыкла к спринтам и хочет «всё по Agile», хотя бюджет и дата жёстко зафиксированы сверху.</p>
+  </div>
+
+  <div class="do">
+    <span class="tag">Что делать</span>
+    <ol class="steps">
+      <li><b>Зафиксируйте ограничения.</b> Дата сдачи, бюджет и требования регламента не подлежат изменению - это жёсткие рамки.</li>
+      <li><b>Оцените, что может меняться.</b> Требования фиксированы, значит, гибкой части почти нет: уместен каскад или гибрид, а не чистый Agile.</li>
+      <li><b>Выберите подход по признакам.</b> Так как регламент строг и срок один, определите стадии и контрольные точки, а ручной сбор данных вынесите в отдельные задачи с резервами.</li>
+      <li><b>Объясните команде выбор.</b> Покажите, что «не по Agile» выбран не из-за консерватизма, а из-за фиксированности требований и внешнего регламента.</li>
+      <li><b>Зафиксируйте систему управления.</b> Назначьте PM, определите документы и отчётность, чтобы рамки соблюдались.</li>
+    </ol>
+  </div>
+
+  <div class="example">
+    <span class="tag">Как это выглядит в работе</span>
+    <div class="script"><span class="who">Выбор подхода:</span> «Требования регламента фиксированы, срок и бюджет жёсткие. Берём каскад с контрольными точками, а сбор данных делаем в два параллельных потока, чтобы уложиться в дату».
+<span class="who">Объяснение команде:</span> «Мы не отказываемся от Agile как такового. Здесь требования нельзя менять, поэтому эффективнее последовательный план, а итерации прибережём для тех частей, где появится неопределённость».</div>
+  </div>
+
+  <div class="errors">
+    <span class="tag">Типичные ошибки</span>
+    <ul class="clean">
+      <li>Выбирать подход из моды, а не под ограничения проекта.</li>
+      <li>Смешивать каскад и итерации без явных границ между ними.</li>
+      <li>Обещать «быстро, дёшево и со всем функционалом», игнорируя треугольник ограничений.</li>
+      <li>Внедрять систему управления без явных ролей и отчётности.</li>
+    </ul>
+  </div>
+
+  <div class="pager">
+    <a href="modul-1-1-proekt-i-proektnyy-menedzhment.html">← Тема 1.1</a>
+    <a href="modul-1-3-rolevaya-model.html">Тема 1.3 →</a>
+  </div>
+</main>
+</div>
+</div>
+<footer class="site-footer">
+  Содержание - практикум на основе внешних источников, перечисленных выше; права принадлежат их авторам.
+</footer>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.4. Завершение проекта: итоги и перенос опыта - Управление проектами и командами</title>
+<style>
+
+  :root{
+    --n0:#ffffff; --n10:#f4f5f7; --n20:#ebecf0; --n30:#dfe1e6; --n40:#c1c7d0;
+    --n500:#6b778c; --n600:#505f79; --n800:#172b4d; --n900:#091e42;
+    --b400:#0052cc; --b500:#0747a6; --b50:#deebff; --b75:#b3d4ff;
+    --g50:#e3fcef; --g200:#79f2c0; --g300:#57d9a3; --g500:#00875a;
+    --y50:#fffae6; --y200:#ffe380; --y400:#ffab00; --y600:#ff8b00;
+    --r50:#ffebe6; --r200:#ffbdad; --r400:#de350b; --p50:#eae6ff; --p200:#c0b6f2; --p400:#6554c0;
+    --radius:4px;
+  }
+  *{box-sizing:border-box}
+  html{background:var(--n10)}
+  body{margin:0;background:var(--n10);color:var(--n800);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,"Helvetica Neue",sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--b400);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header.topbar{position:sticky;top:0;z-index:30;background:var(--n0);border-bottom:1px solid var(--n30);height:56px}
+  .topbar-inner{height:56px;display:flex;align-items:center;gap:16px;padding:0 20px;max-width:1600px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--n800);text-decoration:none;white-space:nowrap}
+  .brand:hover{text-decoration:none}
+  .brand-mark{width:28px;height:28px;border-radius:4px;background:var(--b400);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;letter-spacing:-.02em}
+  .brand span{font-weight:400;color:var(--n500)}
+  .top-search{flex:0 1 360px;min-width:120px;margin-left:10px;background:var(--n10);border:1px solid var(--n30);border-radius:var(--radius);padding:6px 12px;color:var(--n500);font-size:13px;display:flex;align-items:center;gap:8px}
+  .top-search:before{content:"⌕";font-size:16px;line-height:1;color:var(--n500)}
+  .top-user{margin-left:auto;display:flex;align-items:center;gap:9px;font-size:13px;color:var(--n600);white-space:nowrap}
+  .avatar{width:28px;height:28px;border-radius:50%;background:var(--p400);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+  .layout{display:flex;align-items:flex-start;min-height:calc(100vh - 56px)}
+  .sidebar{width:280px;flex:0 0 280px;background:var(--n0);border-right:1px solid var(--n30);padding:18px 10px 40px;position:sticky;top:56px;max-height:calc(100vh - 56px);overflow:auto}
+  .sidebar-title{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--n500);padding:0 10px 8px}
+  .sidebar-group{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--n500);padding:16px 10px 6px}
+  .sidebar-nav a{display:block;padding:7px 10px;border-radius:var(--radius);color:var(--n600);font-size:13.5px;line-height:1.35;text-decoration:none;margin:1px 0}
+  .sidebar-nav a:hover{background:var(--n10);color:var(--n800);text-decoration:none}
+  .sidebar-nav a.active{background:var(--b50);color:var(--b500);font-weight:600}
+  .page-frame{flex:1;min-width:0;padding:18px 24px 56px}
+  .page{max-width:1120px;margin:0 auto;background:var(--n0);border:1px solid var(--n30);border-radius:6px;padding:26px 40px 40px;box-shadow:0 1px 2px rgba(9,30,66,.08)}
+  .crumbs{font-size:13px;color:var(--n500);margin-bottom:14px}
+  .crumbs a{color:var(--b400);text-decoration:none}
+  .eyebrow{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--b500);background:var(--b50);padding:3px 8px;border-radius:3px;margin-bottom:10px}
+  h1{font-size:30px;line-height:1.2;font-weight:600;letter-spacing:-.01em;color:var(--n800);margin:0 0 10px}
+  .lead{font-size:16px;line-height:1.55;color:var(--n600);max-width:80ch;margin:0 0 22px}
+  h2{font-size:22px;line-height:1.3;font-weight:600;color:var(--n800);margin:34px 0 12px;padding-top:18px;border-top:1px solid var(--n30);letter-spacing:-.01em}
+  h3{font-size:17px;font-weight:600;color:var(--n800);margin:26px 0 8px}
+  h4{font-size:15px;font-weight:600;color:var(--n800);margin:18px 0 6px}
+  p{margin:0 0 12px;max-width:82ch}
+  ul.clean,ol.steps{margin:6px 0 12px;padding-left:22px}
+  ul.clean li,ol.steps li{margin:5px 0}
+  .intro{background:var(--n10);border:1px solid var(--n30);border-radius:6px;padding:16px 20px;margin:0 0 24px}
+  .intro h2{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--n500);border:0;padding:0;margin:0 0 8px}
+  .intro ol{margin:0;padding-left:20px}
+  .intro li{margin:4px 0}
+  .theory,.questions-card,.case,.do,.example,.errors,.proof,.task,.note,.glossary,.sources li{background:var(--n0);border:1px solid var(--n30);border-radius:6px;padding:15px 18px;margin:14px 0}
+  .theory{background:#f7faff;border-color:var(--b75);border-left:4px solid var(--b400)}
+  .questions-card{background:var(--y50);border-color:var(--y200);border-left:4px solid var(--y400);margin:14px 0}
+  .case{background:#fffaf2;border-color:#ffd591;border-left:4px solid var(--y600)}
+  .do{background:var(--g50);border-color:#abf5d1;border-left:4px solid var(--g500)}
+  .example{background:var(--n10);border-color:var(--n30);border-left:4px solid var(--n500)}
+  .errors{background:var(--r50);border-color:var(--r200);border-left:4px solid var(--r400)}
+  .proof{background:#fafbfc;border-color:var(--n30);border-left:4px solid var(--n40);font-size:13.5px;color:var(--n600)}
+  .proof b{color:var(--n800)}
+  .task{background:var(--p50);border-color:var(--p200);border-left:4px solid var(--p400);color:var(--n800);padding:20px 24px;margin:18px 0}
+  .task h3{margin:0 0 8px;color:var(--n800)}
+  .task a{color:var(--b400)}
+  .tag{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px;color:var(--n500)}
+  .theory .tag{color:var(--b500)}
+  .questions-card .tag{color:var(--y600)}
+  .case .tag{color:var(--y600)}
+  .do .tag{color:var(--g500)}
+  .example .tag{color:var(--n600)}
+  .errors .tag{color:var(--r400)}
+  .theory h4{font-size:16px;margin:20px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--n30);color:var(--n800)}
+  .theory h4:first-of-type{margin-top:0}
+  .theory p:last-child,.theory ul:last-child{margin-bottom:0}
+  .qlist{margin:6px 0 0;padding-left:20px}
+  .qlist li{margin:4px 0}
+  .io{display:block;margin:4px 0 0}
+  .io:first-of-type{margin-top:0}
+  .io b{color:var(--b500)}
+  .questions-card .qlist{margin-top:4px}
+  .case p:last-child,.do p:last-child,.example p:last-child,.proof p:last-child,.errors p:last-child,.task p:last-child{margin-bottom:0}
+  .script{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.55;background:#172b4d;color:#deebff;border-radius:4px;padding:14px 16px;margin:10px 0;white-space:pre-wrap}
+  .script .who{color:#79f2c0;font-weight:700}
+  .checklist{list-style:none;padding:0;margin:10px 0 16px}
+  .checklist li{padding:7px 0 7px 28px;position:relative;border-bottom:1px solid var(--n20);max-width:88ch}
+  .checklist li:before{content:"☐";position:absolute;left:2px;top:5px;font-size:17px;color:var(--b400)}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  figure{margin:16px 0;background:var(--n0);border:1px solid var(--n30);border-radius:6px;padding:16px 18px}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{font-size:12.5px;color:var(--n500);margin-top:8px}
+  .svg-label{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .glossary{background:var(--n0);padding:6px 20px}
+  .glossary dt{font-weight:600;margin-top:13px;color:var(--n800)}
+  .glossary dd{margin:2px 0 0 0;color:var(--n600)}
+  .sources{list-style:none;padding:0;margin:12px 0 0}
+  .sources li{padding:13px 16px;margin:9px 0;border-left:4px solid var(--b400)}
+  .sources .s-title{font-weight:600;font-size:14.5px}
+  .sources .s-meta{font-size:12.5px;color:var(--n500);margin:2px 0 5px}
+  .sources .s-why{font-size:13.5px;color:var(--n600)}
+  .note{background:var(--y50);border-color:var(--y200);border-left:4px solid var(--y400);font-size:13.5px;margin:18px 0;padding:14px 18px}
+  .note b{color:var(--n800)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--n500);border-top:1px solid var(--n30);border-bottom:1px solid var(--n30);padding:12px 0;margin:0 0 24px}
+  .meta b{color:var(--n800);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  a.mod{display:flex;flex-direction:column;gap:6px;background:var(--n0);border:1px solid var(--n30);border-radius:6px;padding:18px;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+  a.mod:hover{border-color:var(--b400);box-shadow:0 4px 12px rgba(9,30,66,.12);text-decoration:none}
+  .mod-num{font-size:11px;font-weight:700;color:var(--b500);background:var(--b50);letter-spacing:.05em;padding:2px 7px;border-radius:3px;align-self:flex-start}
+  .mod-title{font-size:16.5px;font-weight:600;line-height:1.3;color:var(--n800)}
+  .mod-desc{font-size:13.5px;color:var(--n600)}
+  .mod-topics{font-size:12.5px;color:var(--n500);margin-top:auto;padding-top:10px;border-top:1px solid var(--n20)}
+  .pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;flex-wrap:wrap}
+  .pager a{background:var(--n10);border:1px solid var(--n30);border-radius:var(--radius);padding:9px 14px;text-decoration:none;font-size:13.5px;font-weight:600;color:var(--n600)}
+  .pager a:hover{background:var(--n20);color:var(--n800);text-decoration:none}
+  .site-footer{max-width:1120px;margin:0 auto;padding:0 40px 32px;font-size:12.5px;color:var(--n500)}
+  @media (max-width:900px){
+    .top-search{display:none}
+    .layout{display:block}
+    .sidebar{position:static;width:auto;max-height:none;border-right:0;border-bottom:1px solid var(--n30);padding:12px 14px}
+    .sidebar-nav{display:flex;flex-wrap:wrap;gap:2px 6px}
+    .sidebar-nav a{display:inline-block;padding:5px 9px;background:var(--n10)}
+    .sidebar-group{display:none}
+    .page-frame{padding:12px}
+    .page{padding:20px 18px 28px}
+    h1{font-size:25px}
+    .site-footer{padding:0 18px 24px}
+  }
+  @media print{
+    header.topbar,.sidebar,.pager{display:none}
+    body{background:#fff}
+    .layout{display:block}
+    .page-frame{padding:0}
+    .page{border:0;box-shadow:none;padding:0;max-width:none}
+    .case,.do,figure,li{break-inside:avoid}
+  }
+
+  .refs{background:var(--n0);border:1px solid var(--n30);border-radius:6px;padding:16px 20px;margin:14px 0}
+  .refs h3{margin:18px 0 8px;font-size:16px;font-weight:600;color:var(--n800)}
+  .refs h3:first-child{margin-top:0}
+  .refs .glossary{background:transparent;border:0;padding:0;margin:0}
+  .refs .sources{margin:0}
+  .refs .sources li{border:0;border-bottom:1px solid var(--n20);border-radius:0;padding:10px 0;margin:0;background:transparent}
+  .refs .sources li:last-child{border-bottom:0}
+
+  .intro a{color:var(--b400);text-decoration:none}
+  .intro a:hover{text-decoration:underline}
+  .sidebar-subnav{margin:2px 0 8px 12px;padding-left:8px;border-left:1px solid var(--n30)}
+  .sidebar-subnav a{font-size:12.5px;padding:5px 8px;margin:0;line-height:1.35}
+  .sidebar-subnav a.active{background:var(--b50);color:var(--b500);font-weight:600}
+  .sidebar-nav a.active-parent{color:var(--b500);font-weight:600}
+  @media (max-width:900px){.sidebar-subnav{display:flex;flex-wrap:wrap;border-left:0;margin:0 0 4px 8px;padding:0}.sidebar-subnav a{background:var(--n10)}}
+
+  .intro ol{list-style:none;padding-left:0;margin:0}
+  .intro li{margin:5px 0}
+
+  .theory{background:transparent;border:0;border-radius:0;padding:0;margin:14px 0;border-left:0}
+  .theory .tag{color:var(--n500)}
+
+
+  .mod-head{display:flex;align-items:flex-start;gap:10px}
+  .mod-title{flex:1;min-width:0;overflow-wrap:break-word}
+  .mod-desc{margin:0}
+  .mod-topics{display:block;width:100%}
+
+  .theory,.questions-card,.case,.do,.example,.errors,.proof,.task,.note,.glossary,.sources li,.refs,figure,.intro{border-radius:0!important}
+  .script{border-radius:0!important}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">УП</span>Управление проектами <span>· и командами</span></a>
+    <div class="top-search" aria-hidden="true">Поиск по страницам</div>
+    <div class="top-user"><span class="avatar">Р</span>Руководитель</div>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Навигация по курсу">
+  <div class="sidebar-title">Управление проектами и командами · практикум</div>
+    <nav class="sidebar-nav">
+        <a href="index.html">Оглавление курса</a>
+    <a href="modul-1-osnovy-upravleniya-proektami.html">1. Основы управления проектами</a>
+    <a href="modul-2-dokumenty-i-artefakty-proekta.html">2. Документы и артефакты проекта</a>
+    <a href="modul-3-realizaciya-proekta.html" class="active-parent">3. Реализация проекта</a>
+    <div class="sidebar-subnav">
+      <a href="modul-3-1-kontrol-ispolneniya.html">3.1 Контроль исполнения</a>
+      <a href="modul-3-2-riski.html">3.2 Управление рисками</a>
+      <a href="modul-3-3-komanda-kommunikacii.html">3.3 Команда и коммуникации</a>
+      <a href="modul-3-4-zavershenie.html" class="active">3.4 Завершение проекта</a>
+    </div>
+    <a href="modul-4-tekhnologii-effektivnogo-upravleniya.html">4. Технологии эффективного управления</a>
+    <a href="praktikum.html">Практикум: чек-листы и задания</a>
+  
+  </nav>
+</aside>
+<div class="page-frame">
+<main class="page">
+  <div class="crumbs"><a href="index.html">← Все модули</a> · <a href="modul-3-realizaciya-proekta.html">Модуль 3. Реализация проекта</a> · Тема 4 из 4</div>
+  <span class="eyebrow">Модуль 3 · тема 4 из 4</span>
+  <h1>3.4. Завершение проекта: итоги и перенос опыта</h1>
+
+<div class="theory">
+    <span class="tag">Теория и инструменты</span>
+<h4>Проблема</h4>
+<p>Работы по проекту фактически закончились, но никто не оформил закрытие: результаты не приняты формально, контракты не закрыты, а команда уже разошлась по другим задачам. Через полгода руководитель задаётся вопросом: а остался ли где-то опыт этого проекта, и почему следующий похожий проект повторяет те же ошибки? Как довести проект до корректного завершения?</p>
+<div class="questions-card">
+    <span class="tag">Вопросы, на которые ответит раздел</span>
+    <ul class="qlist">
+  <li>Что входит в закрытие проекта?</li>
+  <li>Как оценить, достиг ли проект успеха?</li>
+  <li>Как провести ретроспективу и собрать «извлечённые уроки»?</li>
+  <li>Как перенести опыт и закрыть артефакты проекта?</li>
+</ul>
+  </div>
+
+<h4>Что входит в закрытие проекта</h4>
+<p>Завершение проекта - это процесс, который формально закрывает все работы: результаты принимаются заказчиком, контракты закрываются, ресурсы освобождаются, а все артефакты собираются в архив. В PMBOK процесс «Close Project or Phase» предусматривает подтверждение приёмки результата, закрытие поставок и формальное завершение проекта. Если этого не сделать, проект «висит» в незакрытом состоянии: непонятно, кто отвечает за результат и где хранятся данные.</p>
+
+<h4>Как оценить успех проекта</h4>
+<p>Успех проекта определяют критерии, зафиксированные в уставе: достигнут ли результат, соблюдены ли сроки и бюджет, удовлетворён ли заказчик. Полезно различать «результат проекта» (сдано вовремя, в рамках бюджета) и «эффект от результата» (принесла ли система бизнес-ценность заказчику). Оценку по эффекту делают через какое-то время после внедрения, а не в день сдачи.</p>
+
+<h4>Ретроспектива и «извлечённые уроки»</h4>
+<p><b>Ретроспектива</b> - это встреча, где команда честно разбирает, что пошло хорошо, что плохо и что изменить. Её итог - <b>«извлечённые уроки»</b> (lessons learned): какие ошибки не повторять, какие практики сохранить. PMI рассматривает сбор извлечённых уроков как часть закрытия проекта, чтобы тиражировать знания в организации.</p>
+<p><span class="io"><b>Зачем:</b></span> перенести опыт проекта в организацию, чтобы следующий похожий проект не повторял те же ошибки и сохранял удачные практики. <span class="io"><b>Что даёт:</b></span> честный разбор «что пошло хорошо, что плохо и что изменить» и зафиксированные уроки, к которым потом обращаются. <span class="io"><b>Как применяется:</b></span> проведите встречу, где команда разбирает ход проекта, и запишите уроки. Важно: записывайте их не только в конце, но и по ходу проекта - так они не теряются. Итог оформляйте как извлечённые уроки (lessons learned) и передавайте в архив организации.</p>
+<figure>
+<svg viewBox="0 0 760 150" role="img" aria-label="Блоки завершения проекта: приёмка, анализ, уроки, архив">
+<g class="svg-label" font-size="12.5">
+<rect x="26" y="40" width="170" height="80" rx="12" fill="#DEEBFF" stroke="#0052CC" stroke-width="1.5"/>
+<text x="111" y="66" text-anchor="middle" font-weight="700" fill="#0052CC" font-size="12.5">Приёмка</text>
+<text x="111" y="86" text-anchor="middle" fill="#172B4D" font-size="11.5">подтвердить, что</text>
+<text x="111" y="102" text-anchor="middle" fill="#172B4D" font-size="11.5">заказчик принял</text>
+<rect x="218" y="40" width="170" height="80" rx="12" fill="#DEEBFF" stroke="#0052CC" stroke-width="1.5"/>
+<text x="303" y="66" text-anchor="middle" font-weight="700" fill="#0052CC" font-size="12.5">Оценка</text>
+<text x="303" y="86" text-anchor="middle" fill="#172B4D" font-size="11.5">цели, сроки,</text>
+<text x="303" y="102" text-anchor="middle" fill="#172B4D" font-size="11.5">бюджет, смысл</text>
+<rect x="410" y="40" width="170" height="80" rx="12" fill="#DEEBFF" stroke="#0052CC" stroke-width="1.5"/>
+<text x="495" y="66" text-anchor="middle" font-weight="700" fill="#0052CC" font-size="12.5">Уроки</text>
+<text x="495" y="86" text-anchor="middle" fill="#172B4D" font-size="11.5">ретроспектива,</text>
+<text x="495" y="102" text-anchor="middle" fill="#172B4D" font-size="11.5">lessons learned</text>
+<rect x="602" y="40" width="140" height="80" rx="12" fill="#FFFAE6" stroke="#974F0C" stroke-width="1.5"/>
+<text x="672" y="66" text-anchor="middle" font-weight="700" fill="#974F0C" font-size="12.5">Архив</text>
+<text x="672" y="86" text-anchor="middle" fill="#172B4D" font-size="11">документы,</text>
+<text x="672" y="102" text-anchor="middle" fill="#172B4D" font-size="11">контракты, доступы</text>
+</g>
+</svg>
+<figcaption>Блоки завершения проекта. Источник: Руководство PMBOK (PMI): Close Project or Phase.</figcaption>
+</figure>
+
+<h4>Архив и перенос опыта</h4>
+<p>При закрытии собирают в архив все артефакты: устав, планы, отчёты, решения, доступы, контракты. Архив нужен, чтобы следующие проекты и новички могли найти уроки и шаблоны.</p>
+<p><span class="io"><b>Зачем:</b></span> сохранить результат и ответственность проекта, чтобы он «не повис» и им можно было пользоваться позже. <span class="io"><b>Что даёт:</b></span> упорядоченный архив (документы, контракты, доступы, решения) и готовые шаблоны и уроки, которые берут в следующий проект. <span class="io"><b>Как применяется:</b></span> соберите все артефакты: устав, планы, отчёты, решения, контракты, доступы - и закройте проект формально. Перенос опыта - это не «папка на диске», а то, как уроки реально используются: их разбирают при планировании следующего похожего проекта, а шаблоны повторно применяют (роль накопления знаний в организации, подчёркиваемая PMI).</p>
+
+<h4>Порядок действий</h4>
+<ol class="steps">
+<li>Получите формальную приёмку результата заказчиком (подписанный акт).</li>
+<li>Закройте контракты, верните доступы и ресурсы, соберите артефакты.</li>
+<li>Проведите ретроспективу и запишите «извлечённые уроки».</li>
+<li>Составьте итоговый отчёт: факт против плана, причины отклонений, оценка успеха.</li>
+<li>Положите уроки и шаблоны в архив и разберите их при планировании следующего проекта.</li>
+</ol>
+
+<h4>Пример</h4>
+<p>После закрытия проекта «Внедрение СЭД» команда провела ретроспективу. Выяснилось, что главная причина задержки - позднее согласование закупок. Урок записан: «резервы на согласования закупок - не меньше 2 недель» и шаблон передан в проектный офис. Следующий похожий проект учёл это на этапе планирования, и согласование перестало быть узким местом. Так опыт одного проекта экономит время следующего.</p>
+
+<h4>На что обратить внимание</h4>
+<p>Главная ошибка - «проект закончился, когда перестали работать»: без формальной приёмки и архива результат и ответственность повисают. Вторая - собирать уроки только в финале и нигде не применять: ретроспектива без переноса опыта ничем не помогает. Помните: закрытие - это не лишняя формальность, а способ закрепить результат и передать знания туда, где они будут полезны.</p>
+</div>
+
+  <div class="case">
+    <span class="tag">Пример для разбора</span>
+    <p>Проект по внедрению аналитической платформы «выдохся»: система работает, но формально не принята. У заказчика нет подписанного акта, доступы к тестовой среде не закрыты, а аналитик, который вёл ключевые решения, уже ушёл в другой проект. Когда через месяц выяснилась ошибка в отчётности, никто не смог объяснить, как она устроена, а следующий подобный проект начинается с того же непонимания.</p>
+  </div>
+
+  <div class="do">
+    <span class="tag">Что делать</span>
+    <ol class="steps">
+      <li><b>Оформите приёмку.</b> Соберите заказчика, протестируйте платформу против критериев, подпишите акт.</li>
+      <li><b>Закройте операции.</b> Верните доступы, закройте контракты, освободите ресурсы.</li>
+      <li><b>Проведите ретроспективу.</b> Разберите с командой, что помогло и что мешало, запишите уроки.</li>
+      <li><b>Составьте итоговый отчёт.</b> Факт против плана, причины отклонений, что стоит учесть дальше.</li>
+      <li><b>Передайте опыт.</b> Положите уроки и документацию в архив и разберите их при старте следующего проекта.</li>
+    </ol>
+  </div>
+
+  <div class="example">
+    <span class="tag">Как это выглядит в работе</span>
+    <div class="script"><span class="who">Урок:</span> «Решения по отчётности не задокументированы - фиксируем каждое ключевое решение в логе продуктовых решений».
+<span class="who">Архив:</span> «План, акт, контракты, документация по отчётности и 5 уроков - в проектном архиве. При старте следующего платформенного проекта разбираем их первым пунктом».</div>
+  </div>
+
+  <div class="errors">
+    <span class="tag">Типичные ошибки</span>
+    <ul class="clean">
+      <li>Считать проект завершённым без формальной приёмки.</li>
+      <li>Не собирать архив и терять доступы и решения.</li>
+      <li>Проводить ретроспективу «для галочки» без записи и переноса уроков.</li>
+      <li>Начинать следующий проект без учёта опыта предыдущего.</li>
+    </ul>
+  </div>
+
+  <div class="pager">
+    <a href="modul-3-3-komanda-kommunikacii.html">← Тема 3.3</a>
+    <a href="modul-4-tekhnologii-effektivnogo-upravleniya.html">Модуль 4 →</a>
+  </div>
+</main>
+</div>
+</div>
+<footer class="site-footer">
+  Содержание - практикум на основе внешних источников, перечисленных выше; права принадлежат их авторам.
+</footer>
+</body>
+</html>
