@@ -64,7 +64,7 @@
     width:34px;height:34px;border-radius:11px;background:var(--grad);
     display:grid;place-items:center;font-size:14px;font-weight:800;color:#0A0E18;
   }
-  .nav-links{display:flex;gap:30px;font-size:14.5px;color:var(--muted)}
+  .nav-links{display:flex;gap:24px;font-size:14.5px;color:var(--muted)}
   .nav-links a{transition:color .2s}
   .nav-links a:hover{color:#fff}
   .nav-cta{
@@ -357,6 +357,16 @@
   .mini.wide2{grid-column:span 2}
   .mini.wide2 p{max-width:88ch}
 
+  /* ---------- knowledge ---------- */
+  .kb-links{list-style:none;margin:2px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 30px}
+  .kb-links li{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .kb-links a{font-size:15px;font-weight:600;line-height:1.35;color:var(--text);transition:color .2s}
+  .kb-links a:hover{color:var(--accent-2)}
+  .kb-links .src{font-size:12px;letter-spacing:.04em;color:var(--muted-2)}
+  .kb-go{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--accent-2);transition:color .2s}
+  .kb-go:hover{color:#fff}
+  @media (max-width:820px){.kb-links{grid-template-columns:1fr}}
+
   .edu{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
   .edu-item{border:1px solid var(--line);border-radius:18px;padding:26px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012))}
   .edu-item .big{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1}
@@ -442,6 +452,8 @@
     .sec-head{break-after:avoid}
     a{text-decoration:none}
   }
+  @media (max-width:1180px){.nav-links{gap:12px}}
+  @media (max-width:1060px){.nav-links{gap:8px;font-size:10.5px;letter-spacing:.08em}}
 </style>
 </head>
 <body>
@@ -461,6 +473,7 @@
       <a href="#kadry">Кадры</a>
       <a href="#projects">Проекты</a>
       <a href="#expertise">Экспертиза</a>
+      <a href="#knowledge">База знаний</a>
     </nav>
     <a class="nav-cta" href="#contact">Связаться</a>
   </div>
@@ -1130,6 +1143,47 @@
           </div>
           <p class="aside-note">Дипломы, сертификаты и благодарственные письма - по запросу.</p>
         </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- KNOWLEDGE -->
+  <section class="sec" id="knowledge">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-tag">База знаний</div>
+        <h2>Материалы и курсы</h2>
+        <p>Авторские практические курсы для руководителей и подборка по ИИ для системного аналитика - то, что можно взять и применить в работе.</p>
+      </div>
+      <div class="kadry">
+
+        <article class="mini reveal">
+          <div class="mini-top"><div class="mini-left"><span class="logo"><span class="num">01</span><svg viewBox="0 0 24 24" stroke="#B4A2FF" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 20.5A2.5 2.5 0 006.5 21H20v-3"/></svg></span></div><span class="chip">Курс · 7 модулей</span></div>
+          <h3>ИТ-Лидер</h3>
+          <p>Авторский практический курс для действующих тимлидов и руководителей ИТ-команд: коммуникация, команда, инициативность, ресурсы и задачи, техническая команда, стратегия и аналитическое мышление. В каждом модуле - инструменты, схемы, чек-листы и практикум.</p>
+          <div class="chips"><a class="kb-go" href="https://kipolyakov.github.io/materialy-it-lider/" target="_blank" rel="noopener">Открыть курс →</a></div>
+        </article>
+
+        <article class="mini reveal">
+          <div class="mini-top"><div class="mini-left"><span class="logo"><span class="num">02</span><svg viewBox="0 0 24 24" stroke="#B4A2FF" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5.5A1.5 1.5 0 004 4.5v15A1.5 1.5 0 005.5 21H9"/><path d="M15 3h3.5A1.5 1.5 0 0120 4.5v15a1.5 1.5 0 01-1.5 1.5H15"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span></div><span class="chip">Курс · 4 модуля · 15 тем</span></div>
+          <h3>Управление проектами</h3>
+          <p>Практический курс для руководителей проектов и тимлидов: основы управления проектами, документы и артефакты, реализация проекта, технологии эффективного управления. Пошаговые методики, шаблоны и 15 практических заданий.</p>
+          <div class="chips"><a class="kb-go" href="https://kipolyakov.github.io/materialy-upravlenie-proektami/" target="_blank" rel="noopener">Открыть курс →</a></div>
+        </article>
+
+        <article class="mini wide2 reveal">
+          <div class="mini-top"><div class="mini-left"><span class="logo"><span class="num">03</span><svg viewBox="0 0 24 24" stroke="#B4A2FF" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></span></div><span class="chip">Подборка · 5 материалов</span></div>
+          <h3>ИИ для аналитика</h3>
+          <p>Подборка о том, как встроить ИИ в работу системного аналитика: ревью документации агентом в Confluence, требования и проектирование с генеративным ИИ, промт-инжиниринг по фреймворку «Композитор».</p>
+          <ul class="kb-links">
+            <li><a href="https://systems.education/prompt-stories#rec973757861" target="_blank" rel="noopener">Промт-инжиниринг для аналитиков по фреймворку КОМПОЗИТОР</a><span class="src">Systems Education</span></li>
+            <li><a href="https://tproger.ru/articles/ai-agent-dlya-revyu-dokumentacii-v-confluence--instrukciya-kak-sde" target="_blank" rel="noopener">AI-агент для ревью документации в Confluence: инструкция как сделать также</a><span class="src">Tproger · Альфа-Банк</span></li>
+            <li><a href="https://habr.com/ru/companies/infowatch/articles/542840/" target="_blank" rel="noopener">Как мы используем Confluence для разработки требований к продукту</a><span class="src">Habr · InfoWatch</span></li>
+            <li><a href="https://systems-wiki.notion.site/Requirements-Engineering-1308db9e416780649fe2eca20b7f1c9b" target="_blank" rel="noopener">Requirements Engineering</a><span class="src">Systems Wiki</span></li>
+            <li><a href="https://systems-wiki.notion.site/Generative-AI-for-Analysis-Design-14b8db9e4167808eac30de6d5740dc03" target="_blank" rel="noopener">Generative AI for Analysis &amp; Design</a><span class="src">Systems Wiki</span></li>
+          </ul>
+        </article>
+
       </div>
     </div>
   </section>
